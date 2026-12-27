@@ -1,9 +1,9 @@
-# Publishes a release with an install-ready zip on every push to main.
-name: Release
+# Publishes a release with an install-ready zip.
+# To run it: Actions tab > "Make new release" > Run workflow.
+name: Make new release
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,9 +27,13 @@ jobs:
           # One top-level folder, named as the game requires. .gitattributes leaves out repo-only files.
           git archive --format=zip --prefix=GalsHunterTools/ -o ../GalsHunterTools.zip HEAD
 
+          # Release notes: every commit since the previous release.
+          previous=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          notes=$(git log --format='- %s' ${previous:+"$previous..HEAD"})
+
           gh release create "v${version}-build.${GITHUB_RUN_NUMBER}" ../GalsHunterTools.zip \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Gal's Hunter Tools ${version} (build ${GITHUB_RUN_NUMBER})" \
-            --notes "$(git log -1 --format=%B)" \
+            --notes "${notes:-No changes since the previous release.}" \
             --latest
