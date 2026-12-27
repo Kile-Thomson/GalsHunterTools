@@ -8,9 +8,11 @@
 ![WoW Forever](https://img.shields.io/badge/WoW_Forever-1.60.1-f8b700?style=for-the-badge)
 ![Class](https://img.shields.io/badge/class-Hunter-aad372?style=for-the-badge)
 ![Lua](https://img.shields.io/badge/Lua-5.1-2c2d72?style=for-the-badge&logo=lua&logoColor=white)
+[![Controller friendly](https://img.shields.io/badge/controller-friendly-8957e5?style=for-the-badge)](#-controller-steam-deck-and-handheld)
+[![Steam Deck](https://img.shields.io/badge/Steam_Deck-friendly-1a9fff?style=for-the-badge&logo=steamdeck&logoColor=white)](#-controller-steam-deck-and-handheld)
 [![License](https://img.shields.io/badge/license-MIT_+_Commons_Clause-blue?style=for-the-badge)](LICENSE)
 
-[Features](#-features) • [Installation](#-installation) • [Options](#%EF%B8%8F-options) • [Commands](#-commands) • [Limitations](#-limitations)
+[Features](#-features) • [Controller](#-controller-steam-deck-and-handheld) • [Installation](#-installation) • [Options](#%EF%B8%8F-options) • [Commands](#-commands) • [Limitations](#-limitations)
 
 </div>
 
@@ -31,9 +33,22 @@ Every feature has its own on/off toggle.
 
 **Also included**
 
-- 🎮 The hawk counter works on both the keyboard and mouse bars and the **console / handheld UI**.
 - 🔊 Each warning has its own sound, chosen from 20 options (including silent).
 - 🖱️ You can move every on-screen frame.
+
+---
+
+## 🎮 Controller, Steam Deck and handheld
+
+Gal's Hunter Tools supports the game's **console / handheld UI** as well as the keyboard and mouse UI. There's nothing to set up.
+
+- **Hawk count on the controller bars.** It appears on whichever controller button holds Summon Hawk, and follows the spell when you change action bar pages.
+- **Switch UI at any time.** The count works on both sets of action bars.
+- **Easy to notice on a small screen.** Warnings use large text and sound, and you can move them where they suit your display.
+- **Hands-free warnings.** Ammo and aspect warnings, and the Cheetah / Pack auto-cancel, need no button presses.
+
+> [!TIP]
+> The Growl / Cower button is an on-screen button, so on a controller or handheld you press it with the cursor, a trackpad or the touchscreen.
 
 ---
 
