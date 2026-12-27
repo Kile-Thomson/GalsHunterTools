@@ -27,9 +27,12 @@ jobs:
           # One top-level folder, named as the game requires. .gitattributes leaves out repo-only files.
           git archive --format=zip --prefix=GalsHunterTools/ -o ../GalsHunterTools.zip HEAD
 
-          # Release notes: every commit since the previous release.
-          previous=$(git describe --tags --abbrev=0 2>/dev/null || true)
-          notes=$(git log --format='- %s' ${previous:+"$previous..HEAD"})
+          # Release notes: this version's section of CHANGELOG.md, or else the commits since the last release.
+          notes=$(awk -v version="$version" '/^## / { found = ($2 == version); next } found' CHANGELOG.md | tr -d '\r')
+          if [ -z "$notes" ]; then
+            previous=$(git describe --tags --abbrev=0 2>/dev/null || true)
+            notes=$(git log --format='- %s' ${previous:+"$previous..HEAD"})
+          fi
 
           gh release create "v${version}-build.${GITHUB_RUN_NUMBER}" ../GalsHunterTools.zip \
             --repo "$GITHUB_REPOSITORY" \
