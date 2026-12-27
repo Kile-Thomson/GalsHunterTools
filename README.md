@@ -127,6 +127,12 @@ Please open an issue and include:
 
 ---
 
+## 🤖 AI disclaimer
+
+This addon's code and documentation were written with the help of AI (Anthropic's Claude), directed by a human hunter. It may contain mistakes, so please [report anything that looks wrong](https://github.com/Swi7chb1ade/GalsHunterTools/issues). All of the code is here for you to read before you install it.
+
+---
+
 ## 📜 License
 
 **Free to use, change and share. Not for sale.**
