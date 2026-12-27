@@ -1,0 +1,35 @@
+# Publishes a release with an install-ready zip on every push to main.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build zip and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A plain clone, because this repo uses the SHA-256 object format.
+          gh repo clone "$GITHUB_REPOSITORY" source
+          cd source
+          git checkout --quiet "$GITHUB_SHA"
+
+          version=$(sed -n 's/^## Version: *//p' GalsHunterTools.toc | tr -d '\r')
+          test -n "$version"
+          # One top-level folder, named as the game requires. .gitattributes leaves out repo-only files.
+          git archive --format=zip --prefix=GalsHunterTools/ -o ../GalsHunterTools.zip HEAD
+
+          gh release create "v${version}-build.${GITHUB_RUN_NUMBER}" ../GalsHunterTools.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Gal's Hunter Tools ${version} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "$(git log -1 --format=%B)" \
+            --latest

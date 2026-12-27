@@ -39,9 +39,9 @@ Every feature has its own on/off toggle.
 
 ## 📦 Installation
 
-1. Download this repository with **Code → Download ZIP** and extract it.
-2. Rename the extracted folder to exactly **`GalsHunterTools`**. GitHub adds a suffix such as `-main`, and the game won't load the addon with it.
-3. Move the folder into the `Interface\AddOns` folder of your WoW Forever installation:
+1. Download [**GalsHunterTools.zip**](https://github.com/Swi7chb1ade/GalsHunterTools/releases/latest/download/GalsHunterTools.zip) from the latest release.
+2. Extract it. You'll get a single folder called `GalsHunterTools`.
+3. Move that folder into the `Interface\AddOns` folder of your WoW Forever installation:
 
    ```text
    Interface
