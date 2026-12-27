@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Gal's Hunter Tools
+## Notes: Hawk counter, ammo alarms, aspect warnings and a Growl/Cower switch.
+## Version: 2.1.0
+## SavedVariablesPerCharacter: GalsHunterToolsDB
+
+Sounds.lua
+Core.lua
+Hawks.lua
+Ammo.lua
+Aspects.lua
+Pet.lua
+Options.lua

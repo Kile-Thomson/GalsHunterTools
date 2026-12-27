@@ -1,0 +1,147 @@
+<div align="center">
+
+# 🏹 Gal's Hunter Tools
+
+**Hawks, ammo, aspects and pet autocast, all in one lightweight hunter addon for WoW Forever.**
+
+![Version](https://img.shields.io/badge/version-2.1.0-2ea44f?style=for-the-badge)
+![WoW Forever](https://img.shields.io/badge/WoW_Forever-1.60.1-f8b700?style=for-the-badge)
+![Class](https://img.shields.io/badge/class-Hunter-aad372?style=for-the-badge)
+![Lua](https://img.shields.io/badge/Lua-5.1-2c2d72?style=for-the-badge&logo=lua&logoColor=white)
+[![License](https://img.shields.io/badge/license-MIT_+_Commons_Clause-blue?style=for-the-badge)](LICENSE)
+
+[Features](#-features) • [Installation](#-installation) • [Options](#%EF%B8%8F-options) • [Commands](#-commands) • [Limitations](#-limitations)
+
+</div>
+
+---
+
+## ✨ Features
+
+Every feature has its own on/off toggle.
+
+| | Feature | What it does |
+|:---:|---|---|
+| 🦅 | **Hawk counter** | Shows how many Summon Hawk hawks are active, right on the action button. |
+| 🎯 | **Ammo counter** | Shows your remaining ammo, with a soft warning when it's low and a loud, repeating alarm when it's critical. |
+| ⚠️ | **No-aspect warning** | Flashes a large warning until you turn an aspect on. |
+| 🐆 | **Cheetah / Pack auto-cancel** | Drops the aspect out of combat once Plainsrunning is just as fast (15 stacks by default). |
+| 🚨 | **Travel aspect alert** | Warns you if Cheetah or Pack is still on as you enter combat. |
+| 🐻 | **Growl / Cower button** | Shows which one your pet has on autocast and swaps them with one click, even in combat. |
+
+**Also included**
+
+- 🎮 The hawk counter works on both the keyboard and mouse bars and the **console / handheld UI**.
+- 🔊 Each warning has its own sound, chosen from 20 options (including silent).
+- 🖱️ You can move every on-screen frame.
+
+---
+
+## 📦 Installation
+
+1. Download this repository with **Code → Download ZIP** and extract it.
+2. Rename the extracted folder to exactly **`GalsHunterTools`**. GitHub adds a suffix such as `-main`, and the game won't load the addon with it.
+3. Move the folder into the `Interface\AddOns` folder of your WoW Forever installation:
+
+   ```text
+   Interface
+   └── AddOns
+       └── GalsHunterTools
+           ├── GalsHunterTools.toc
+           ├── Core.lua
+           └── ...
+   ```
+
+4. Restart the game.
+
+> [!NOTE]
+> If you used the older **HawkCount** addon, remove it first. Otherwise you'll see two hawk counts.
+
+---
+
+## ⚙️ Options
+
+Open **Options → AddOns → Gal's Hunter Tools**, or type `/ght`.
+
+| Page | Settings |
+|---|---|
+| **Main page** | Move frames, reset positions, test the warnings |
+| **Hawk** | Show or hide the hawk count |
+| **Ammo** | Low and critical amounts, alarm repeat time, a sound for each |
+| **Aspects** | No-aspect warning, combat-only mode, auto-cancel stack count, combat alert, sounds |
+| **Pet** | Show or hide the Growl / Cower button |
+
+<details>
+<summary><b>Default values</b></summary>
+
+<br>
+
+| Setting | Default |
+|---|---|
+| Low ammo warning | 400 |
+| Critical ammo alarm | 100, repeating every 30 seconds |
+| No-aspect warning | Repeats every 10 seconds, in and out of combat |
+| Auto-cancel Cheetah / Pack | 15 Plainsrunning stacks |
+
+</details>
+
+### 🐾 Growl / Cower button
+
+| Click | Result |
+|---|---|
+| **Left-click** | Swaps Growl and Cower |
+| **Right-click** | Turns Growl on and Cower off |
+
+---
+
+## 💬 Commands
+
+| Command | Action |
+|---|---|
+| `/ght` | Open the options |
+| `/ght move` | Unlock or lock the frames |
+| `/ght reset` | Reset frame positions |
+| `/ght test` | Show the soft and loud warnings |
+| `/ght status` | Print aspect, ammo and pet status (useful for bug reports) |
+| `/ght hawk test` | Simulate a summoned hawk |
+| `/ght hawk debug` | Print the spell ID of each spell you cast |
+| `/ght hawk id <spellID>` | Track a specific spell ID; leave the ID out to go back to matching by name |
+| `/ght help` | List the commands |
+
+---
+
+## 📌 Limitations
+
+- **English client only.** Spells are matched by their English names.
+- **Auto-cancel only works out of combat.** If the game refuses it, you get a reminder to cancel the aspect yourself.
+- **Hidden buffs.** The game can hide your buffs from addons in some fights. The addon then relies on your last known aspect and your own casts, so it can miss an aspect dropping.
+- **Hawk count is timed.** Addons can't read the combat log in WoW Forever, so hawks are counted from your casts and their 18-second duration.
+- **Pop-out spell menus.** The hawk count shows only when Summon Hawk sits directly on an action button.
+
+---
+
+## 🐛 Reporting a bug
+
+Please open an issue and include:
+
+- what you expected and what happened
+- the output of `/ght status`
+- whether you use the keyboard and mouse UI or the console / handheld UI
+
+---
+
+## 📜 License
+
+**Free to use, change and share. Not for sale.**
+
+Do whatever you like with the code, including making your own version, as long as you don't sell it and you keep the license notice. The full terms are in [LICENSE](LICENSE) (MIT with the Commons Clause).
+
+---
+
+<div align="center">
+
+*Gal's Hunter Tools is a fan-made addon and is not affiliated with or endorsed by Blizzard Entertainment.*
+
+**Happy hunting!** 🏹
+
+</div>
