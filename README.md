@@ -54,9 +54,6 @@ Every feature has its own on/off toggle.
 
 4. Restart the game.
 
-> [!NOTE]
-> If you used the older **HawkCount** addon, remove it first. Otherwise you'll see two hawk counts.
-
 ---
 
 ## ⚙️ Options
